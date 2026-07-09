@@ -41,6 +41,12 @@ class OllamaService:
         Database returned: {json.dumps(db_data, indent=2, default=str)}
         
         Summarize this data simply and professionally.
+        Follow these protocols strictly:
+        1. Do NOT include any SQL or database jargon.
+        2. IF user asked for a list return return a numbered list.
+        3. IF user asked for a single item return a concise paragraph.
+        4.No extra commentary, just the answer.
+        5. act as ai assistant and provide a clear, concise, and professional summary of the data.
         """
         response = ollama.chat(model=OLLAMA_MODEL, messages=[{'role': 'user', 'content': prompt}])
         return response['message']['content']
